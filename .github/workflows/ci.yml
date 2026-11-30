@@ -189,4 +189,4 @@ jobs:
               curl --fail --silent --show-error \
                 --resolve "devops.local:443:${VM_HOST}" \
                 --retry 10 --retry-delay 3 --retry-connrefused \
-                "https://devops.local/health"
+                "https://devops.local/app/health"
