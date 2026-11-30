@@ -8,13 +8,6 @@
     fail_msg: "Требуется Ubuntu Server 26.04 amd64"
     success_msg: "Платформа соответствует требованиям"
 
-- name: Remove incorrect OpenSSL provider mapping
-  ansible.builtin.lineinfile:
-    path: /etc/ssl/openssl.cnf
-    regexp: '^\s*system_default\s*=\s*system_default_sect\s*$'
-    state: absent
-    backup: true
-
 - name: Configure OpenSSL SSL section
   ansible.builtin.lineinfile:
     path: /etc/ssl/openssl.cnf
@@ -112,7 +105,7 @@
 - name: Update APT package cache
   ansible.builtin.apt:
     update_cache: true
-    cache_valid_time: 0
+    cache_valid_time: 3600
     update_cache_retries: 1
     update_cache_retry_max_delay: 5
 
