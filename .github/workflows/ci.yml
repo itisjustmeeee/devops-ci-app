@@ -178,11 +178,6 @@ jobs:
             with:
               persist-credentials: false
 
-          - name: Intentional error to simulate deploy failure
-            run: |
-              echo "Intentional failure for testing"
-              exit 1
-
           - name: Deploy with Ansible
             working-directory: ansible
             run: |
