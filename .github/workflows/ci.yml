@@ -178,7 +178,7 @@ jobs:
             with:
               persist-credentials: false
 
-          - name: Intentional error in deploy
+          - name: Intentional error to simulate deploy failure
             run: |
               echo "Intentional failure for testing"
               exit 1
