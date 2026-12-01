@@ -181,7 +181,7 @@ jobs:
           - name: Deploy with Ansible
             working-directory: ansible
             run: |
-              ansible-playbook -i inventory/hosts.ini site.yml \
+              ansible-playbook -i inventory/prod.ini site.yml \
                 -e "app_image=ghcr.io/${GITHUB_REPOSITORY,,}:${GITHUB_SHA}"
 
           - name: Check through Nginx
