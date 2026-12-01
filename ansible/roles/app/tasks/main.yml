@@ -7,13 +7,13 @@
 
 - name: Pull reviewed application image
   community.docker.docker_image_pull:
-    name: "{{ app_image }}@{{ app_image_digest }}"
-    pull: not_present
+    name: "{{ app_image }}"
+    pull: always
 
 - name: Run application container
   community.docker.docker_container:
     name: "{{ app_container_name }}"
-    image: "{{ app_image }}@{{ app_tag }}"
+    image: "{{ app_image }}"
     state: started
     restart_policy: unless-stopped
     published_ports:
@@ -29,3 +29,4 @@
   until: >
     (app_health.status | default(-1)) == 200 and
     (app_health.json | default({})).get("status") == "ok"
+
